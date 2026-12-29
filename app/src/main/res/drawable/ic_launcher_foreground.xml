@@ -1,0 +1,43 @@
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="108dp"
+    android:height="108dp"
+    android:viewportWidth="108"
+    android:viewportHeight="108">
+    <!-- Subtle ambient shadow under power glyph -->
+    <path
+        android:fillColor="@android:color/transparent"
+        android:pathData="M65.8,44.2A16.8,16.8 0,1 1,42.2 44.2"
+        android:strokeColor="#280A2E6E"
+        android:strokeLineCap="round"
+        android:strokeWidth="6.8" />
+    <path
+        android:fillColor="@android:color/transparent"
+        android:pathData="M54,35.5L54,54"
+        android:strokeColor="#280A2E6E"
+        android:strokeLineCap="round"
+        android:strokeWidth="7.0" />
+
+    <!-- Back layer: crisp frosted translucent glass power arc -->
+    <path
+        android:fillColor="@android:color/transparent"
+        android:pathData="M65.8,42.2A16.8,16.8 0,1 1,42.2 42.2"
+        android:strokeColor="#D9FFFFFF"
+        android:strokeLineCap="round"
+        android:strokeWidth="6.2" />
+
+    <!-- Subtle cool-blue frosted glass overlap halo at top stem -->
+    <path
+        android:fillColor="@android:color/transparent"
+        android:pathData="M54,31.5L54,54"
+        android:strokeColor="#383B82F6"
+        android:strokeLineCap="round"
+        android:strokeWidth="9.0" />
+
+    <!-- Front layer: luminous pure-white rounded power stem -->
+    <path
+        android:fillColor="@android:color/transparent"
+        android:pathData="M54,32.5L54,52.5"
+        android:strokeColor="#FFFFFFFF"
+        android:strokeLineCap="round"
+        android:strokeWidth="6.4" />
+</vector>

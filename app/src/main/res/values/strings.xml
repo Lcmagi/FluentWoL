@@ -1,0 +1,8 @@
+<resources>
+    <string name="app_name">FluentWoL</string>
+    <string name="widget_single_name">FluentWoL · 单设备唤醒</string>
+    <string name="widget_single_desc">自适应 1×1、2×1、2×2、4×1 等任意比例的 Fluent 亚克力唤醒小部件</string>
+    <string name="widget_panel_name">FluentWoL · 多设备面板</string>
+    <string name="widget_panel_desc">专为阔折叠屏优化的响应式多设备唤醒控制面板</string>
+    <string name="widget_config_title">选择小部件绑定设备</string>
+</resources>

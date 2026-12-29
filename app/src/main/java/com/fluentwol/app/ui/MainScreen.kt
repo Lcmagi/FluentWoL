@@ -519,23 +519,28 @@ fun MainScreen(
                     )
                 }
             }
-        }
-    }
-
-    if (showEditor) {
-        DeviceEditorDialog(
-            initial = editingDevice,
-            prefillHost = prefillHost,
-            suggestedBroadcast = suggestedBroadcast,
-            onDismiss = { showEditor = false },
-            onSave = { device ->
-                viewModel.saveDevice(device)
-                showEditor = false
-                if (pagerState.currentPage == AppTab.SCAN.ordinal) {
-                    navigateToTab(AppTab.WAKE)
-                }
+            // In-window Device Editor Overlay (inherits exact root statusBar/navBar/IME bounds!)
+            AnimatedVisibility(
+                visible = showEditor,
+                enter = fadeIn(tween(180)),
+                exit = fadeOut(tween(140)),
+                modifier = Modifier.fillMaxSize()
+            ) {
+                DeviceEditorDialog(
+                    initial = editingDevice,
+                    prefillHost = prefillHost,
+                    suggestedBroadcast = suggestedBroadcast,
+                    onDismiss = { showEditor = false },
+                    onSave = { device ->
+                        viewModel.saveDevice(device)
+                        showEditor = false
+                        if (pagerState.currentPage == AppTab.SCAN.ordinal) {
+                            navigateToTab(AppTab.WAKE)
+                        }
+                    }
+                )
             }
-        )
+        }
     }
 
     pendingDelete?.let { target ->

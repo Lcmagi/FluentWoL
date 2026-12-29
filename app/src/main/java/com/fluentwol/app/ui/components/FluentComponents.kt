@@ -3,6 +3,7 @@ package com.fluentwol.app.ui.components
 import android.graphics.BlurMaskFilter
 import android.graphics.Paint as AndroidPaint
 import android.os.Build
+import androidx.activity.compose.BackHandler
 import androidx.compose.animation.animateColorAsState
 import androidx.compose.animation.core.FastOutSlowInEasing
 import androidx.compose.animation.core.LinearEasing
@@ -33,9 +34,11 @@ import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.heightIn
+import androidx.compose.foundation.layout.imePadding
+import androidx.compose.foundation.layout.navigationBarsPadding
 import androidx.compose.foundation.layout.padding
-import androidx.compose.foundation.layout.safeDrawingPadding
 import androidx.compose.foundation.layout.size
+import androidx.compose.foundation.layout.statusBarsPadding
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.layout.widthIn
 import androidx.compose.foundation.rememberScrollState
@@ -1486,33 +1489,47 @@ fun DeviceEditorDialog(
     var secureOn by remember { mutableStateOf(initial?.secureOnPassword.orEmpty()) }
     var errorMsg by remember { mutableStateOf<String?>(null) }
 
-    Dialog(
-        onDismissRequest = onDismiss,
-        properties = DialogProperties(
-            usePlatformDefaultWidth = false,
-            decorFitsSystemWindows = false
-        )
+    BackHandler(onBack = onDismiss)
+
+    // Render as an in-window full-bleed overlay inside MainScreen's root Box instead of a separate
+    // Android Dialog window, guaranteeing exact statusBar/navBar/IME measurements on every OEM & cover screen.
+    Box(
+        modifier = Modifier
+            .fillMaxSize()
+            .background(Color.Black.copy(alpha = if (c.isDark) 0.62f else 0.42f))
+            .clickable(
+                interactionSource = remember { MutableInteractionSource() },
+                indication = null,
+                onClick = onDismiss
+            )
+            .statusBarsPadding()
+            .navigationBarsPadding()
+            .imePadding()
+            .padding(horizontal = 16.dp, vertical = 20.dp),
+        contentAlignment = Alignment.Center
     ) {
         BoxWithConstraints(
-            modifier = Modifier
-                .fillMaxSize()
-                .safeDrawingPadding()
-                .padding(horizontal = 16.dp, vertical = 12.dp),
+            modifier = Modifier.fillMaxSize(),
             contentAlignment = Alignment.Center
         ) {
-            val maxDialogHeight = minOf(maxHeight, 660.dp)
+            val maxDialogHeight = minOf(maxHeight, 620.dp)
             val maxDialogWidth = minOf(maxWidth, 520.dp)
             Surface(
                 modifier = Modifier
                     .widthIn(max = maxDialogWidth)
                     .fillMaxWidth()
-                    .heightIn(max = maxDialogHeight),
+                    .heightIn(max = maxDialogHeight)
+                    .clickable(
+                        interactionSource = remember { MutableInteractionSource() },
+                        indication = null,
+                        onClick = {}
+                    ),
                 shape = RoundedCornerShape(20.dp),
                 color = c.cardFloating,
                 border = BorderStroke(0.5.dp, c.cardRim),
                 shadowElevation = 20.dp
             ) {
-                Column(modifier = Modifier.padding(horizontal = 18.dp, vertical = 16.dp)) {
+                Column(modifier = Modifier.padding(horizontal = 18.dp, vertical = 14.dp)) {
                     Row(
                         modifier = Modifier.fillMaxWidth(),
                         horizontalArrangement = Arrangement.SpaceBetween,
@@ -1521,7 +1538,7 @@ fun DeviceEditorDialog(
                         Text(
                             text = if (initial == null) s.editorAddTitle else s.editorEditTitle,
                             color = c.foreground1,
-                            fontSize = 18.sp,
+                            fontSize = 17.5.sp,
                             fontWeight = FontWeight.SemiBold
                         )
                         IconButton(onClick = onDismiss) {
@@ -1529,13 +1546,13 @@ fun DeviceEditorDialog(
                         }
                     }
 
-                    Spacer(Modifier.height(4.dp))
+                    Spacer(Modifier.height(2.dp))
 
                     Column(
                         modifier = Modifier
                             .weight(1f, fill = false)
                             .verticalScroll(rememberScrollState()),
-                        verticalArrangement = Arrangement.spacedBy(10.dp)
+                        verticalArrangement = Arrangement.spacedBy(8.dp)
                     ) {
                     OutlinedTextField(
                         value = name,
